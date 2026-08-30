@@ -571,11 +571,13 @@ N+1 detection, diagnostics rendering, Spring Boot auto-configuration, and the da
 - [x] Query observation POC
 - [x] Execution context / query correlation
 - [x] SQL fingerprinting / normalization
+- [x] Detection domain foundation
 
 ### Detection
 
-- [ ] Repeated query detection
-- [ ] N+1 detection
+- [ ] Query grouping
+- [ ] Repetition analysis
+- [ ] N+1 detection engine
 - [ ] False-positive handling
 
 ### Diagnostics

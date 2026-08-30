@@ -176,13 +176,43 @@ are not implemented in the core yet.
 
 ### Findings and diagnostics
 
-`NPlusOneFinding` captures a detected N+1 pattern: parent fingerprint, repeated
-child fingerprint, parent row count, repeated execution count, optional source
-context, and severity. `Diagnostic` is structured output that can reference a
-finding through `relatedFindingId`.
+`NPlusOneFinding` captures **candidate evidence** that an observed query pattern
+may represent an N+1 issue. It is not proof of an ORM relationship. The type
+stores parent and repeated fingerprints, analysis-derived scope counts, optional
+operation context, optional representative `QueryExecution`, `Confidence`,
+and `Severity`.
 
-Detection, causal-path analysis, scaling analysis, and fix verification are
-future phases built on top of this model.
+`Diagnostic` is structured developer-facing output linked to a finding through
+`relatedFindingId` and identified by `DiagnosticCode`.
+
+Detection, query grouping, repetition analysis, causal-path analysis, and fix
+verification are future phases built on top of this model.
+
+## N+1 detection domain
+
+The detection **domain foundation** exists in `nplusone-core`. The analysis
+engine does not.
+
+```text
+QueryExecution
+      ↓
+Future Analysis Engine
+      ↓
+NPlusOneFinding
+      ↓
+Diagnostic
+```
+
+| Type | Role |
+| --- | --- |
+| `NPlusOneFinding` | Candidate evidence of a repeated parent/child query pattern |
+| `Confidence` | Strength of evidence (not a probability) |
+| `Severity` | Potential impact if the finding reflects a real problem |
+| `DiagnosticCode` | Stable diagnostic identifier (`NPLUSONE_CANDIDATE`) |
+| `Diagnostic` | Human-readable interpretation linked to a finding |
+
+See [docs/research/nplusone-detection.md](../research/nplusone-detection.md) for
+semantics and limitations.
 
 ## Query observation (POC)
 
