@@ -17,3 +17,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Hibernate query observation POC in `nplusone-hibernate` with Spring Boot example
 - Execution context and query correlation (`OperationId`, `ExecutionContextManager`)
 - SQL fingerprinting and normalization (`DefaultSqlNormalizer`, `QueryFingerprinter`)
+- N+1 finding and diagnostic domain foundation (`Confidence`, `DiagnosticCode.NPLUSONE_CANDIDATE`)

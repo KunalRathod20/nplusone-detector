@@ -1,12 +1,13 @@
 package io.github.kunalrathod20.nplusone.domain.diagnostic;
 
+import io.github.kunalrathod20.nplusone.domain.finding.NPlusOneFinding;
 import io.github.kunalrathod20.nplusone.domain.finding.Severity;
 
 import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Structured diagnostic information produced from analysis results.
+ * Developer-facing interpretation of an analysis result.
  * <p>
  * Diagnostics explain what was observed. They do not perform detection themselves.
  */
@@ -34,6 +35,20 @@ public final class Diagnostic {
 
     public Diagnostic(UUID diagnosticId, DiagnosticCode code, String message, Severity severity) {
         this(diagnosticId, code, message, severity, null);
+    }
+
+    /**
+     * Creates a diagnostic that references an {@link NPlusOneFinding}.
+     */
+    public static Diagnostic forFinding(UUID diagnosticId, NPlusOneFinding finding, String message) {
+        Objects.requireNonNull(finding, "finding");
+        return new Diagnostic(
+                diagnosticId,
+                DiagnosticCode.NPLUSONE_CANDIDATE,
+                message,
+                finding.severity(),
+                finding.findingId()
+        );
     }
 
     public UUID diagnosticId() {
