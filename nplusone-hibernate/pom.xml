@@ -12,12 +12,16 @@
 
   <artifactId>nplusone-hibernate</artifactId>
   <name>N+1 Detector Hibernate</name>
-  <description>Hibernate/JPA integration that will observe queries and feed them to nplusone-core.</description>
+  <description>Hibernate/JPA integration that observes queries and feeds them to nplusone-core.</description>
 
   <dependencies>
     <dependency>
       <groupId>io.github.kunalrathod20.nplusone</groupId>
       <artifactId>nplusone-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.hibernate.orm</groupId>
+      <artifactId>hibernate-core</artifactId>
     </dependency>
   </dependencies>
 </project>

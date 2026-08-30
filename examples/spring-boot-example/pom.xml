@@ -13,7 +13,7 @@
 
   <artifactId>nplusone-spring-boot-example</artifactId>
   <name>N+1 Detector Spring Boot Example</name>
-  <description>Demonstration Spring Boot application. Not part of the library publication set.</description>
+  <description>Demonstration Spring Boot application for query observation POC.</description>
 
   <properties>
     <maven.deploy.skip>true</maven.deploy.skip>
@@ -22,7 +22,30 @@
   <dependencies>
     <dependency>
       <groupId>io.github.kunalrathod20.nplusone</groupId>
-      <artifactId>nplusone-spring-boot</artifactId>
+      <artifactId>nplusone-hibernate</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
     </dependency>
   </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
 </project>

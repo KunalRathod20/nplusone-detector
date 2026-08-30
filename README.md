@@ -138,7 +138,7 @@ This is a **high-level comparison**, not an exhaustive feature matrix. Capabilit
 | N+1 detection | Common | Planned |
 | Stack / source information | Available in some tools | Planned |
 | Local developer report | Available in some tools | Planned |
-| Query fingerprinting | Available in some tools | Planned |
+| Query fingerprinting | Available in some tools | Done (`DefaultSqlNormalizer`, `QueryFingerprinter`) |
 | N+1 causal path | Varies | Key focus |
 | Nested N+1 amplification | Limited / varies | Key focus |
 | Query complexity / scaling analysis | Not the standard focus | Key focus |
@@ -545,8 +545,10 @@ over a message that only says `N+1 detected`.
 | --- | --- |
 | Multi-module Maven structure | Done |
 | Documentation and CI | Done |
-| Domain model | Not started |
-| Query observation | Not started |
+| Domain model | Done (`nplusone-core`) |
+| Query event model | Done (`QueryExecution`) |
+| Query observation | POC (`nplusone-hibernate` + example app) |
+| Execution context / query correlation | Done (`ExecutionContextManager`, `OperationId`) |
 | N+1 detection engine | Not started |
 | Diagnostics | Not started |
 | Hibernate integration | Not started |
@@ -554,7 +556,8 @@ over a message that only says `N+1 detected`.
 | Local dashboard | Not started |
 | Maven Central release | Not started |
 
-The repository foundation is in place. The detection engine, integrations, and dashboard are still ahead.
+The repository foundation, core domain model, and query observation POC are in place.
+N+1 detection, diagnostics rendering, Spring Boot auto-configuration, and the dashboard are still ahead.
 
 ---
 
@@ -563,12 +566,14 @@ The repository foundation is in place. The detection engine, integrations, and d
 ### Foundation
 
 - [x] Repository setup
-- [ ] Core domain model
-- [ ] Query event model
+- [x] Core domain model
+- [x] Query event model
+- [x] Query observation POC
+- [x] Execution context / query correlation
+- [x] SQL fingerprinting / normalization
 
 ### Detection
 
-- [ ] SQL fingerprinting
 - [ ] Repeated query detection
 - [ ] N+1 detection
 - [ ] False-positive handling
